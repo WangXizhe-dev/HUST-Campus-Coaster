@@ -1,0 +1,2 @@
+# Only needed for GLB conversion and the four detail studies.
+numpy>=1.24
