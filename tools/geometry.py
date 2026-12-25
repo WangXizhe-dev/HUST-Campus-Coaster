@@ -8,7 +8,7 @@ HEAD = struct.Struct('<4I6f')
 TAGS = {1:'Plaster', 7:'Panel', 8:'Glaze', 10:'Grass', 12:'Asphalt', 17:'Marble',
         20:'Bark', 23:'Wood', 24:'Concrete', 26:'Metal', 27:'Gold', 28:'Steel',
         29:'Chrome', 30:'Blue glass', 31:'Green glass', 32:'Dark glass', 33:'Paint',
-        34:'Enamel', 35:'Track', 36:'Iron', 39:'Fabric', 55:'Light', 80:'LED', 92:'Stone'}
+        34:'Enamel', 35:'Track', 36:'Iron', 39:'Fabric', 55:'Light', 70:'Water', 80:'LED', 92:'Stone'}
 EAST = ['南翼 · 细部','南翼 · 表面','南翼 · 主体','内院 · 细部','内院 · 表面','内院 · 主体',
         '连廊 · 细部','前场 · 金属件','前场 · 细部','连廊 · 表面','前场与连廊 · 主体',
         '北翼 · 细部','北翼 · 门厅与立面','北翼 · 主体','湖岸 · 细部','湖岸 · 表面','湖岸 · 主体']
@@ -52,6 +52,8 @@ class GLB:
             metal, rough = (.39,.18)
         if tag in (8,33,34,35):
             metal, rough = (.07,.385)
+        if tag == 70:  # WATERPL, static fallback for the native water shader
+            metal, rough = (0., .12)
         mat = {'name':TAGS.get(tag, 'Material '+str(tag)), 'doubleSided':True,
                'pbrMetallicRoughness':{'metallicFactor':metal, 'roughnessFactor':rough}}
         self.slots[tag] = len(self.doc['materials'])
