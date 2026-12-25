@@ -2,15 +2,17 @@
 
 从华中科技大学南大门出发，穿过秋天的林荫道，经醉晚亭、喻园路和湖溪河，最后停在东九湖畔。
 
-**[下载模型](#直接用模型) · [重建场景](#重建和导出) · [改路线与镜头](docs/guide.md) · [署名示例](LICENSES/ASSETS.md#署名示例)**
+**[下载模型](#直接用模型) · [紫菘与西区](docs/west.md) · [重建场景](#重建和导出) · [改路线与镜头](docs/guide.md) · [署名示例](LICENSES/ASSETS.md#署名示例)**
 
 ![公开工程在第 170 秒渲染的东九楼、银杏、花坛和湖面](docs/campus.png)
 
-这是一套以武汉华中科技大学主校区为原型的个人三维创作。全程约 **5.46 公里**，时长 **2 分 53.5 秒**。仓库提供 29 个场景层、轨道与相机采样、5 个可独立编辑的 GLB 模型，以及 4 个带布光的 Blender 花絮场景。
+这是一套以武汉华中科技大学主校区为原型的个人三维创作。全程约 **5.46 公里**，时长 **2 分 53.5 秒**。仓库提供 29 个场景层、轨道与相机采样、5 个可独立编辑的 GLB 模型、4 个带布光的 Blender 花絮场景和一套按地块拆分的西区 Blender 模型。
 
-*An unofficial 3D recreation of the HUST campus in Wuhan. Download individual glTF models below, open the four Blender studies, or rebuild the ride from C++20 source. Native rendering uses macOS Metal. [English quick start](docs/guide.md#english-quick-start)*
+*An unofficial 3D recreation of the HUST campus in Wuhan. Download individual glTF models below, explore the [west campus](docs/west.md) or the four Blender studies, or rebuild the ride from C++20 source. Native rendering uses macOS Metal. [English quick start](docs/guide.md#english-quick-start)*
 
 ## 直接用模型
+
+**[紫菘与西区模型](docs/west.md)**　完整查看请保留 `models/西区总览.blend` 和相邻的 `models/west/` 文件夹。只编辑单个地块时，可单独下载[对应的分区文件](models/west/)。
 
 点击下表中的文件即可下载。也可以打开 [models 目录](models/)，选中文件后点 **Download raw file**。只用这几个模型时无需编译整个项目。
 
@@ -74,7 +76,7 @@ python3 coast.py clip --time 68.5 --seconds 1 --width 960 --quality 2 --samples 
 
 ## 公开版与成片的区别
 
-- 这里提供可重建的校园场景、模型和渲染源码。全校场景以程序和数据分层保存，`.blend` 文件只包含四个花絮特写。
+- 这里提供可重建的校园场景、模型和渲染源码。全校场景以程序和数据分层保存，西区总览与四个花絮特写是独立的 Blender 场景，不会自动加载到过山车渲染程序中。
 - 公开版用简化的 H 和普通排字替代校徽与部分题字。原片的配乐、音效、剪辑母版和实拍参考素材未打包。
 - 建筑与景观经过艺术重建，轨道是虚构设计。局部细节、灯光及构图可能与成片或实景有差异。本项目为非官方作品。
 
