@@ -135,7 +135,7 @@ void libFront(Parts&out){
  }
  roofline(t,{0,3.35,17.83},27,6.51,wroof);
  for(int j=-4;j<=4;j++)m.block(j*2.64,2.47,18.03,.308,.31,.498,frg);
- lettering(m,"libmark",{1.93,-.026,14.653},13.831,2.957,.142,M(METAL,0x302b28),X,Z,M(STEEL,0x463823));
+ lettering(m,"libmark",{0,-.016,14.75},12.2,2.28,.16,M(METAL,0x302b28),X,Z,M(STEEL,0x463823));
  // Inner shaded entry court and transverse four-storey block
  b.block(0,57.28,0,27.111,16.7,15.996,warm);
  roofline(t,{0,57.31,15.873},27.04,16.71,wroof);
