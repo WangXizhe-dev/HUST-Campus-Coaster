@@ -2,7 +2,19 @@
 
 从华中科技大学南大门出发，穿过秋天的林荫道，经醉晚亭、喻园路和湖溪河，最后停在东九湖畔。
 
-**[下载模型](#直接用模型) · [紫菘与西区](docs/west.md) · [重建场景](#重建和导出) · [改路线与镜头](docs/guide.md) · [署名示例](LICENSES/ASSETS.md#署名示例)**
+**[本分支更改说明](CHANGELOG.md) · [西区预览与分区下载](docs/west.md) · [下载模型](#直接用模型) · [重建场景](#重建和导出) · [改路线与镜头](docs/guide.md) · [署名示例](LICENSES/ASSETS.md#署名示例)**
+
+## 紫菘与西区更新
+
+本分支由 [shining1311](https://github.com/shining1311) 基于 [WangXizhe-dev 的原作](https://github.com/WangXizhe-dev/HUST-Campus-Coaster) 扩展。西区现可在 Blender 中按地块独立编辑，原有过山车路线保持不变。
+
+- **生活区**　补充紫菘片区的 17 栋公寓、学生活动中心、百惠园、西一和西二食堂、菘邻里、快递驿站与车棚。
+- **教学与公共空间**　完善能源学院、煤燃烧实验室、电气学院等建筑，以及双圆盘、林荫道、网球场和西操场周边。
+- **原有场景与导出**　调整图书馆题字，补齐校史馆南侧标牌，为静态 GLB 的水面指定独立材质。
+
+[查看逐项对照、机位和验证记录 →](CHANGELOG.md)　[查看 15 个分区与 6 张预览 →](docs/west.md)
+
+## 原作概览
 
 ![公开工程在第 170 秒渲染的东九楼、银杏、花坛和湖面](docs/campus.png)
 
@@ -32,10 +44,10 @@ GLB 保留静态网格、法线、UV、顶点色和简化的 PBR 材质。请用
 
 ## 重建和导出
 
-克隆仓库，或在 GitHub 上选择 **Code → Download ZIP** 后解压。命令都在仓库根目录执行。
+以下命令会克隆包含西区模型的分支。也可以在 GitHub 上切换到 `feat/zisong-campus`，选择 **Code → Download ZIP** 并解压。其余命令在仓库根目录执行。
 
 ```sh
-git clone --depth 1 https://github.com/WangXizhe-dev/HUST-Campus-Coaster.git
+git clone --depth 1 --branch feat/zisong-campus https://github.com/shining1311/HUST-Campus-Coaster.git
 cd HUST-Campus-Coaster
 python3 coast.py verify
 python3 coast.py list
