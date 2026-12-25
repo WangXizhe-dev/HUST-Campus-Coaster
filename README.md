@@ -2,15 +2,29 @@
 
 从华中科技大学南大门出发，穿过秋天的林荫道，经醉晚亭、喻园路和湖溪河，最后停在东九湖畔。
 
-**[下载模型](#直接用模型) · [重建场景](#重建和导出) · [改路线与镜头](docs/guide.md) · [署名示例](LICENSES/ASSETS.md#署名示例)**
+**[本分支更改说明](CHANGELOG.md) · [西区预览与分区下载](docs/west.md) · [下载模型](#直接用模型) · [重建场景](#重建和导出) · [改路线与镜头](docs/guide.md) · [署名示例](LICENSES/ASSETS.md#署名示例)**
+
+## 紫菘与西区更新
+
+本分支由 [shining1311](https://github.com/shining1311) 基于 [WangXizhe-dev 的原作](https://github.com/WangXizhe-dev/HUST-Campus-Coaster) 扩展。西区现可在 Blender 中按地块独立编辑，原有过山车路线保持不变。
+
+- **生活区**　补充紫菘片区的 17 栋公寓、学生活动中心、百惠园、西一和西二食堂、菘邻里、快递驿站与车棚。
+- **教学与公共空间**　完善能源学院、煤燃烧实验室、电气学院等建筑，以及双圆盘、林荫道、网球场和西操场周边。
+- **原有场景与导出**　调整图书馆题字，补齐校史馆南侧标牌，为静态 GLB 的水面指定独立材质。
+
+[查看逐项对照、机位和验证记录 →](CHANGELOG.md)　[查看 15 个分区与 6 张预览 →](docs/west.md)
+
+## 原作概览
 
 ![公开工程在第 170 秒渲染的东九楼、银杏、花坛和湖面](docs/campus.png)
 
-这是一套以武汉华中科技大学主校区为原型的个人三维创作。全程约 **5.46 公里**，时长 **2 分 53.5 秒**。仓库提供 29 个场景层、轨道与相机采样、5 个可独立编辑的 GLB 模型，以及 4 个带布光的 Blender 花絮场景。
+这是一套以武汉华中科技大学主校区为原型的个人三维创作。全程约 **5.46 公里**，时长 **2 分 53.5 秒**。仓库提供 29 个场景层、轨道与相机采样、5 个可独立编辑的 GLB 模型、4 个带布光的 Blender 花絮场景和一套按地块拆分的西区 Blender 模型。
 
-*An unofficial 3D recreation of the HUST campus in Wuhan. Download individual glTF models below, open the four Blender studies, or rebuild the ride from C++20 source. Native rendering uses macOS Metal. [English quick start](docs/guide.md#english-quick-start)*
+*An unofficial 3D recreation of the HUST campus in Wuhan. Download individual glTF models below, explore the [west campus](docs/west.md) or the four Blender studies, or rebuild the ride from C++20 source. Native rendering uses macOS Metal. [English quick start](docs/guide.md#english-quick-start)*
 
 ## 直接用模型
+
+**[紫菘与西区模型](docs/west.md)**　完整查看请保留 `models/西区总览.blend` 和相邻的 `models/west/` 文件夹。只编辑单个地块时，可单独下载[对应的分区文件](models/west/)。
 
 点击下表中的文件即可下载。也可以打开 [models 目录](models/)，选中文件后点 **Download raw file**。只用这几个模型时无需编译整个项目。
 
@@ -30,10 +44,10 @@ GLB 保留静态网格、法线、UV、顶点色和简化的 PBR 材质。请用
 
 ## 重建和导出
 
-克隆仓库，或在 GitHub 上选择 **Code → Download ZIP** 后解压。命令都在仓库根目录执行。
+以下命令会克隆包含西区模型的分支。也可以在 GitHub 上切换到 `feat/zisong-campus`，选择 **Code → Download ZIP** 并解压。其余命令在仓库根目录执行。
 
 ```sh
-git clone --depth 1 https://github.com/WangXizhe-dev/HUST-Campus-Coaster.git
+git clone --depth 1 --branch feat/zisong-campus https://github.com/shining1311/HUST-Campus-Coaster.git
 cd HUST-Campus-Coaster
 python3 coast.py verify
 python3 coast.py list
@@ -74,7 +88,7 @@ python3 coast.py clip --time 68.5 --seconds 1 --width 960 --quality 2 --samples 
 
 ## 公开版与成片的区别
 
-- 这里提供可重建的校园场景、模型和渲染源码。全校场景以程序和数据分层保存，`.blend` 文件只包含四个花絮特写。
+- 这里提供可重建的校园场景、模型和渲染源码。全校场景以程序和数据分层保存，西区总览与四个花絮特写是独立的 Blender 场景，不会自动加载到过山车渲染程序中。
 - 公开版用简化的 H 和普通排字替代校徽与部分题字。原片的配乐、音效、剪辑母版和实拍参考素材未打包。
 - 建筑与景观经过艺术重建，轨道是虚构设计。局部细节、灯光及构图可能与成片或实景有差异。本项目为非官方作品。
 
