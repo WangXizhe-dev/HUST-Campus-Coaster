@@ -42,6 +42,26 @@ void axialRoof(Trio&t,float halfX,float halfY,float h,float rise){
   }
  }
 }
+void hallSign(Mesh&m){
+ // Neutral monogram and brass lettering
+ for(float x:{-.709f,.68f}){
+  float w=x<0?1.05f:.878f;int count=x<0?5:6;
+  m.block(x,-2.508,1.147,.083,.084,8.083,truss);
+  m.block(x,-2.504,0,.139,.157,1.441,frb);
+  for(int j=0;j<count;j++){
+   V c(x,-2.822,8.58f-(j+.50f)*5.577f/count);
+   m.box(c,{w,.081,w},M(PAINT,0xc1ae8b));
+   m.box(c-Y*.036f,{w-.068,.06,w-.066},M(PAINT,0x455968));
+   lettering(m,(x<0?"hist":"uni")+to_string(j),c-Y*.087,w*.84,w*.847,.059,M(PAINT,0xf5d695));
+   m.box(c+Y*.236,{.064,.48,.057},frb);
+  }
+ }
+ for(float h:{2.973f,8.554f,10.266f})m.box({0,-2.417,h},{4.728f,.073,.06},h>9?truss:frg);
+ m.tube({0,-2.623,10.14},{0,-2.823,10.14},1.283,M(PAINT,0x133c70),39,0);
+ // Open edition uses a simple H in place of the university's emblem.
+ m.tube({0,-2.816,10.14},{0,-2.844,10.14},1.236,M(PAINT,0xf5eddb),48);
+ lettering(m,"emblem",{0,-2.845,10.14},1.35,1.31,.025,M(PAINT,0x133c70));
+}
 void mainHall(Parts&out){
  // Main courtyard is on the north side. Local +X therefore points west.
  V pt(-27.73,391.59);
@@ -115,24 +135,10 @@ void mainHall(Parts&out){
    m.beam({0,y+.11f,13.18},{s*2.445f,y+.11f,10.728f},.064,.268,truss);
   }
  }
- // Neutral monogram and brass lettering
- for(float x:{-.709f,.68f}){
-  float w=x<0?1.05f:.878f;int count=x<0?5:6;
-  m.block(x,-2.508,1.147,.083,.084,8.083,truss);
-  m.block(x,-2.504,0,.139,.157,1.441,frb);
-  for(int j=0;j<count;j++){
-   V c(x,-2.822,8.58f-(j+.50f)*5.577f/count);
-   m.box(c,{w,.081,w},M(PAINT,0xc1ae8b));
-   m.box(c-Y*.036f,{w-.068,.06,w-.066},M(PAINT,0x455968));
-   lettering(m,(x<0?"hist":"uni")+to_string(j),c-Y*.087,w*.84,w*.847,.059,M(PAINT,0xf5d695));
-   m.box(c+Y*.236,{.064,.48,.057},frb);
-  }
- }
- for(float h:{2.973f,8.554f,10.266f})m.box({0,-2.417,h},{4.728f,.073,.06},h>9?truss:frg);
- m.tube({0,-2.623,10.14},{0,-2.823,10.14},1.283,M(PAINT,0x133c70),39,0);
- // Open edition uses a simple H in place of the university's emblem.
- m.tube({0,-2.816,10.14},{0,-2.844,10.14},1.236,M(PAINT,0xf5eddb),48);
- lettering(m,"emblem",{0,-2.845,10.14},1.35,1.31,.025,M(PAINT,0x133c70));
+ // Each sign faces outwards. The south truss is at y=18.37, the north at -2.43.
+ hallSign(m);
+ m.set(g.then(Transform(V(0,18.37f-2.43f,0),PI)));
+ hallSign(m);
  t.reset();
 }
 void yard(Parts&out){
